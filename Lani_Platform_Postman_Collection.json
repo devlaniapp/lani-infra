@@ -238,6 +238,118 @@
           "createdAt": "2026-10-20T03:08:03.000Z",
           "updatedAt": "2026-10-20T03:08:03.000Z",
           "uid": "52357356-2fd1e55a-8a37-4617-9793-1e98b4f663a6"
+        },
+        {
+          "name": "Get Banks by Country (NI = 7)",
+          "id": "4554f553-9857-4ddb-a6af-5d7f6e8b6fbd",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/catalog/banks?countryId=7",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalog",
+                "banks"
+              ],
+              "query": [
+                {
+                  "key": "countryId",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest Official Exchange Rate (USD -> NIO)",
+          "id": "10099df5-567a-47a7-ba93-e7d75c9493a2",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/exchange-rates/latest?toCurrency=1&countryId=7&fromCurrency=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "exchange-rates",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "toCurrency",
+                  "value": "1"
+                },
+                {
+                  "key": "countryId",
+                  "value": "7"
+                },
+                {
+                  "key": "fromCurrency",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Official Exchange Rate",
+          "id": "a135aea2-9839-4099-b8c3-abe5cd1176c9",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/exchange-rates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "exchange-rates"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"countryId\":  7,\r\n    \"fromCurrency\":  3,\r\n    \"toCurrency\":  1,\r\n    \"buyRate\":  36.62,\r\n    \"sellRate\":  36.62,\r\n    \"officialRate\":  36.62,\r\n    \"effectiveDate\":  \"2026-12-06\",\r\n    \"source\":  \"BCN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
         }
       ],
       "id": "72608576-ce55-4fc2-a9bd-56cea9e9a941",
@@ -247,48 +359,1136 @@
     },
     {
       "name": "2. Companies Service (Lani.Services.Companies)",
+      "id": "d5fdf1b3-d0e8-4809-bcd5-685e4c9a050d",
       "item": [
         {
-          "name": "Register Business (Create Business)",
-          "id": "172ebb9a-b4c2-47cc-9dbd-c85ab40359c1",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"countryId\": 4,\n  \"legalName\": \"Empresa Demo Lani S.A.\",\n  \"commercialName\": \"Lani Superstore\",\n  \"taxNumber\": \"J0310000000888\",\n  \"sectorId\": 1,\n  \"subsectorId\": 1,\n  \"branchName\": \"Sucursal Central Managua\",\n  \"address\": \"Rotonda El Güegüense 2c al lago, Managua\",\n  \"phone\": \"+50588889999\",\n  \"email\": \"admin@lanisuperstore.com\"\n}"
+          "name": "Businesses (Perfil y Configuracion)",
+          "id": "4494ac34-1e02-41c4-8e9b-db3ad683da3c",
+          "item": [
+            {
+              "name": "Get Business by Acronym (Publico)",
+              "id": "c7eeef48-a679-45b5-91b8-e86900868618",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/by-acronym/LANA2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "by-acronym",
+                    "LANA2"
+                  ]
+                }
+              },
+              "response": []
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/companies/businesses",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "companies",
-                "businesses"
-              ]
+            {
+              "name": "Get Business by Id (includeBranches)",
+              "id": "8f53b120-5994-4e31-a795-2fec2e47b0b6",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}?includeBranches=true",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "includeBranches",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update General Info",
+              "id": "879fc9bf-88db-455f-a301-ea5816061068",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/general-info",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "general-info"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"legalName\":  \"Lana2 Comercial\",\r\n    \"phoneNumber\":  \"+50588120420\",\r\n    \"address\":  \"Managua, Nicaragua\",\r\n    \"googleMapsPin\":  \"https://maps.google.com/?q=12.13,-86.25\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Branding (Logo & Photo)",
+              "id": "15013c4f-0887-4b7e-ab74-18b1de8482c1",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/branding",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "branding"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"logoUrl\":  \"https://example.com/logo.png\",\r\n    \"photoUrl\":  \"https://example.com/store.jpg\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Social Links",
+              "id": "10a3f03a-0688-4ae2-9dc5-f0880022190e",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/social-links",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "social-links"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"facebookUrl\":  \"https://facebook.com/lana2\",\r\n    \"instagramUrl\":  \"https://instagram.com/lana2\",\r\n    \"twitterUrl\":  \"\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Fiscal Info",
+              "id": "2b2242c7-5ab3-4a4e-8c81-5e53143443d9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/fiscal-info",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "fiscal-info"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"taxIdType\":  1,\r\n    \"taxNumber\":  \"J0310000012345\",\r\n    \"taxRegimeId\":  1,\r\n    \"sectorId\":  21,\r\n    \"subCategoryId\":  42,\r\n    \"foundingDate\":  \"2024-01-15T00:00:00Z\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Financial Settings (USD & Margin)",
+              "id": "39a1e0fa-e6c0-41a5-a328-f0a92224cc86",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/financial-settings",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "financial-settings"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"acceptsUsd\":  true,\r\n    \"averageProfitMarginPct\":  35,\r\n    \"defaultTaxRatePct\":  15,\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Change Subscription Plan",
+              "id": "385c3d9f-864a-4f19-a6d0-80e65db8c459",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/plan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "plan"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"subscriptionPlan\":  \"Crecimiento\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Mark Profile Completed (Dismiss Spotlight)",
+              "id": "f5499ed5-6528-448d-82d8-4a4058f204be",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/complete-profile",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "complete-profile"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessId\":  \"{{businessEntityId}}\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Suspend Business",
+              "id": "f93be278-f523-4cc5-92d1-cceb46e8f6a5",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/suspend",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "suspend"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\":  \"{{businessEntityId}}\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Activate Business",
+              "id": "38a9c219-0773-4fff-81ed-604d26e1209f",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/businesses/{{businessEntityId}}/activate",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "businesses",
+                    "{{businessEntityId}}",
+                    "activate"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\":  \"{{businessEntityId}}\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
             }
-          },
-          "response": [],
-          "createdAt": "2026-10-20T03:08:03.000Z",
-          "updatedAt": "2026-10-20T03:08:03.000Z",
-          "uid": "52357356-172ebb9a-b4c2-47cc-9dbd-c85ab40359c1"
+          ]
+        },
+        {
+          "name": "Branches (Sucursales)",
+          "id": "e32f9f41-ff8d-4822-862e-3dcdc85a9714",
+          "item": [
+            {
+              "name": "Get Branches by Business",
+              "id": "c077cfe0-5f28-402c-a5b4-58e56cd2a9d8",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches/by-business/{{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches",
+                    "by-business",
+                    "{{businessEntityId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Branch by Id",
+              "id": "bb7b67bd-2069-4005-bfb0-c81ef40b740a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches/{{branchOfficeId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches",
+                    "{{branchOfficeId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Branch (Auto-crea Caja Principal)",
+              "id": "8c84a12f-c596-4c89-b520-f6fe309c56a9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchTitle\":  \"Sucursal Metrocentro\",\r\n    \"branchAddress\":  \"Managua, Modulo 12\",\r\n    \"isMainBranch\":  false,\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Branch",
+              "id": "409e17eb-7c29-4fe5-a3d7-84231e4bd2ff",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches/{{branchOfficeId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches",
+                    "{{branchOfficeId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"branchId\":  \"{{branchOfficeId}}\",\r\n    \"branchTitle\":  \"Sucursal Principal\",\r\n    \"branchAddress\":  \"Managua Centro\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Set Main Branch",
+              "id": "61738480-fe8e-4bc8-a89c-efd9bf4c20aa",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches/{{branchOfficeId}}/set-main",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches",
+                    "{{branchOfficeId}}",
+                    "set-main"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"branchId\":  \"{{branchOfficeId}}\",\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deactivate Branch",
+              "id": "a9e6882f-7ef6-4ab7-bf33-1ffadde76e99",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/branches/{{branchOfficeId}}?modifiedBy={{userId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branches",
+                    "{{branchOfficeId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "modifiedBy",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Bank Accounts (Cuentas Bancarias)",
+          "id": "dda01cea-0be0-46c1-94ca-b01b575fb802",
+          "item": [
+            {
+              "name": "Get Bank Accounts by Business",
+              "id": "d7453515-232f-405a-9793-5ffb63fb321a",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/bank-accounts/by-business/{{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bank-accounts",
+                    "by-business",
+                    "{{businessEntityId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Bank Account",
+              "id": "94752c1f-36a6-4943-aac1-daabf6776910",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/bank-accounts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bank-accounts"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"bankId\":  1,\r\n    \"accountNumber\":  \"1002-9384-00123\",\r\n    \"iban\":  \"NI24PROD000000001002938400\",\r\n    \"currencyCode\":  0,\r\n    \"currentBalance\":  25000,\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Adjust Bank Account Balance",
+              "id": "7bf24886-b4b3-4ea5-94c4-a1d18a6b7238",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/bank-accounts/{{bankAccountId}}/balance",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bank-accounts",
+                    "{{bankAccountId}}",
+                    "balance"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\":  \"{{bankAccountId}}\",\r\n    \"newBalance\":  30000,\r\n    \"modifiedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deactivate Bank Account",
+              "id": "840355c5-fdd2-45ed-871c-a41adf980345",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/bank-accounts/{{bankAccountId}}?modifiedBy={{userId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "bank-accounts",
+                    "{{bankAccountId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "modifiedBy",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Fixed Costs (Gastos Fijos Mensuales)",
+          "id": "ae118316-42b2-4954-85a8-9d2d08cf787c",
+          "item": [
+            {
+              "name": "Get Fixed Costs by Business",
+              "id": "de0a70a6-ebf7-4cde-a73b-077f16d4e074",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fixed-costs/by-business/{{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fixed-costs",
+                    "by-business",
+                    "{{businessEntityId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Fixed Cost",
+              "id": "cfab9e8e-46c9-43ae-b07c-6c0f73b03a4b",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fixed-costs",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fixed-costs"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"concept\":  \"Alquiler de Local\",\r\n    \"monthlyAmount\":  12000,\r\n    \"currencyCode\":  1,\r\n    \"dueDayOfMonth\":  5,\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Fixed Cost",
+              "id": "4cb15b43-43e5-4faa-a8f3-00b132b17e2c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/fixed-costs/{{fixedCostId}}?modifiedBy={{userId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "fixed-costs",
+                    "{{fixedCostId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "modifiedBy",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payment Gateways (Poket LAFISE / Contactless)",
+          "id": "9f4712ec-eea4-451c-8a1b-8ac542b715e6",
+          "item": [
+            {
+              "name": "Get Payment Gateways by Business",
+              "id": "e2ea624b-3406-4e16-9362-6405910cced0",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/payment-gateways/by-business/{{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "payment-gateways",
+                    "by-business",
+                    "{{businessEntityId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save / Connect Poket LAFISE",
+              "id": "73273a88-abf7-416c-9918-cf6549a69eab",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/payment-gateways",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "payment-gateways"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"provider\":  1,\r\n    \"channelType\":  1,\r\n    \"displayName\":  \"Poket LAFISE\",\r\n    \"environment\":  0,\r\n    \"preferredCurrency\":  1,\r\n    \"apiAccessToken\":  \"pk_test_demo_token\",\r\n    \"callbackUri\":  \"lani://poket/callback\",\r\n    \"webhookUrl\":  \"https://gateway-production-a6b6.up.railway.app/api/v1/payments/webhook\",\r\n    \"executedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Disconnect Payment Gateway",
+              "id": "19e4e91a-760b-473f-a581-1f6488f5176c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/payment-gateways/{{gatewayConfigId}}/disconnect?modifiedBy={{userId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "payment-gateways",
+                    "{{gatewayConfigId}}",
+                    "disconnect"
+                  ],
+                  "query": [
+                    {
+                      "key": "modifiedBy",
+                      "value": "{{userId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
         }
-      ],
-      "id": "1470dfa7-bf5d-48e0-951e-73ae29804bc1",
-      "createdAt": "2026-10-20T03:08:03.000Z",
-      "updatedAt": "2026-10-20T03:08:03.000Z",
-      "uid": "52357356-1470dfa7-bf5d-48e0-951e-73ae29804bc1"
+      ]
     },
     {
       "name": "3. Identity Service (Lani.Services.Identity)",
@@ -680,6 +1880,82 @@
           "createdAt": "2026-10-20T03:08:03.000Z",
           "updatedAt": "2026-10-20T03:08:03.000Z",
           "uid": "52357356-ccfc5029-679c-45d8-88d2-a312b1fd50e1"
+        },
+        {
+          "name": "Get Staff by Business",
+          "id": "41cc6ca5-67ba-4baa-b524-8813c25512e0",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/by-business/{{businessEntityId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "by-business",
+                "{{businessEntityId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Staff Member",
+          "id": "adc33d1a-bfa4-466c-818b-8fc94f104236",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchOfficeId\":  \"{{branchOfficeId}}\",\r\n    \"fullName\":  \"Cajero Demo\",\r\n    \"username\":  \"lana2.caja01\",\r\n    \"phoneNumber\":  \"+50588001122\",\r\n    \"pin\":  \"123456\",\r\n    \"roleIds\":  [\r\n                    4\r\n                ],\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
         }
       ],
       "id": "0de6fea1-851e-4902-9ef4-843d055ba860",
@@ -689,40 +1965,236 @@
     },
     {
       "name": "4. Products Service (Lani.Services.Products)",
+      "description": "Catálogo de productos/servicios, categorías, inventario, sucursales, traslados, proveedores (Red Lani) y promociones para POS.",
       "item": [
         {
-          "name": "4.1 Almacenamiento e Imágenes (Railway S3 Bucket - Egress $0)",
+          "name": "4.1 Products & Images",
           "item": [
             {
-              "name": "Subir y Asociar Imagen a Producto Existente (Atómico)",
-              "id": "9f8cccf8-c646-4acc-918e-7839f85e4162",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
+              "name": "Get Products by Business",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products/business/{{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "business",
+                    "{{businessId}}"
+                  ]
+                },
+                "description": "Lista todos los productos y servicios activos del comercio."
+              }
+            },
+            {
+              "name": "Get Product by Id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "{{productId}}"
+                  ]
+                },
+                "description": "Obtiene ficha detallada de un producto."
+              }
+            },
+            {
+              "name": "Instant Barcode / SKU Lookup",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products/lookup/1234?businessId={{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "lookup",
+                    "1234"
+                  ],
+                  "query": [
+                    {
+                      "key": "businessId",
+                      "value": "{{businessId}}"
+                    }
+                  ]
+                },
+                "description": "Búsqueda instantánea por código de barras (GTIN) o SKU."
+              }
+            },
+            {
+              "name": "Create Product or Service",
               "request": {
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
                   }
                 ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "file",
-                      "type": "file",
-                      "description": "Archivo de imagen a subir (JPG, PNG o WebP de hasta 10 MB). Genera variante HD 800x800 y miniatura 200x200 para POS, y actualiza la BD.",
-                      "src": "postman-cloud:///1f1cc399-27c7-4c30-8c54-2de40e527aa1"
-                    }
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products"
                   ]
                 },
+                "description": "Crea un producto físico o servicio.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"categoryId\": 1,\n  \"name\": \"Palma Areca 1.5m\",\n  \"internalSku\": \"PLA-AG-0001\",\n  \"currentSalePrice\": 650,\n  \"costPrice\": 340,\n  \"baseUnitOfMeasureId\": 1,\n  \"gtin\": \"7441001000011\",\n  \"isService\": false,\n  \"isPerishable\": false,\n  \"isPromotable\": true,\n  \"isPublishedOnline\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Product",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
                 "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}/image",
+                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
                   "host": [
-                    "{{base_url}}"
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "{{productId}}"
+                  ]
+                },
+                "description": "Actualiza datos de un producto existente.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Palma Areca 1.5m Premium\",\n  \"currentSalePrice\": 690,\n  \"costPrice\": 350\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Delete Product (Soft)",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "{{productId}}"
+                  ]
+                },
+                "description": "Desactiva un producto del catálogo."
+              }
+            },
+            {
+              "name": "Upload Product Image (by Id)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}/image",
+                  "host": [
+                    "{{baseUrl}}"
                   ],
                   "path": [
                     "api",
@@ -732,172 +2204,86 @@
                     "image"
                   ]
                 },
-                "description": "Sube una imagen al bucket Railway S3, genera las variantes _800x800.webp y _thumb.webp, y actualiza atómicamente la propiedad ImageUrl del producto en la base de datos."
-              },
-              "response": [
-                {
-                  "id": "5c13bced-ca38-4632-91a7-9dbfdb91d966",
-                  "name": "Subir y Asociar Imagen a Producto Existente (Atómico)",
-                  "originalRequest": {
-                    "method": "POST",
-                    "header": [
-                      {
-                        "key": "X-Country",
-                        "value": "{{country}}",
-                        "type": "text"
-                      }
-                    ],
-                    "body": {
-                      "mode": "formdata",
-                      "formdata": [
-                        {
-                          "key": "file",
-                          "type": "file",
-                          "description": "Archivo de imagen a subir (JPG, PNG o WebP de hasta 10 MB). Genera variante HD 800x800 y miniatura 200x200 para POS, y actualiza la BD.",
-                          "src": "postman-cloud:///1f1cc399-27c7-4c30-8c54-2de40e527aa1"
-                        }
-                      ]
-                    },
-                    "url": {
-                      "raw": "{{base_url}}/api/v1/products/{{productId}}/image",
-                      "host": [
-                        "{{base_url}}"
-                      ],
-                      "path": [
-                        "api",
-                        "v1",
-                        "products",
-                        "{{productId}}",
-                        "image"
-                      ]
-                    }
-                  },
-                  "status": "Internal Server Error",
-                  "code": 500,
-                  "_postman_previewlanguage": "Text",
-                  "header": [
-                    {
-                      "key": "Date",
-                      "value": "Wed, 28 Oct 2026 03:12:30 GMT"
-                    },
-                    {
-                      "key": "Server",
-                      "value": "railway-hikari"
-                    },
-                    {
-                      "key": "x-railway-request-id",
-                      "value": "iucdQiOLSWOwWHniCx5-qw"
-                    },
-                    {
-                      "key": "Content-Length",
-                      "value": "0"
-                    },
-                    {
-                      "key": "x-hikari-trace",
-                      "value": "mia1.0twb"
-                    },
-                    {
-                      "key": "x-railway-edge",
-                      "value": "mia1"
-                    },
-                    {
-                      "key": "Connection",
-                      "value": "keep-alive"
-                    }
-                  ],
-                  "cookie": [],
-                  "responseTime": null,
-                  "body": null,
-                  "createdAt": "2026-10-28T03:12:41.000Z",
-                  "updatedAt": "2026-10-28T03:12:41.000Z",
-                  "uid": "52357356-5c13bced-ca38-4632-91a7-9dbfdb91d966"
-                }
-              ],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-28T03:37:32.000Z",
-              "uid": "52357356-9f8cccf8-c646-4acc-918e-7839f85e4162"
-            },
-            {
-              "name": "Subir Imagen Individual (Pre-creación / Formulario)",
-              "id": "2cd0034d-9459-4ff8-a8a1-0276079a7341",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
+                "description": "Sube foto de producto en WebP a Railway S3.",
                 "body": {
                   "mode": "formdata",
                   "formdata": [
                     {
                       "key": "file",
                       "type": "file",
-                      "description": "Archivo de imagen a subir (JPG, PNG o WebP de hasta 10 MB).",
-                      "src": "/C:/Users/USER/Pictures/lani.PNG"
-                    },
-                    {
-                      "key": "productId",
-                      "value": "{{productId}}",
-                      "type": "text",
-                      "description": "Identificador opcional del producto. Si no se envía, el backend genera uno nuevo."
+                      "src": ""
                     }
                   ]
-                },
+                }
+              }
+            },
+            {
+              "name": "Upload Product Image by SKU",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
                 "url": {
-                  "raw": "{{base_url}}/api/v1/products/upload-image",
+                  "raw": "{{baseUrl}}/api/v1/products/upload-image-by-sku",
                   "host": [
-                    "{{base_url}}"
+                    "{{baseUrl}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "products",
-                    "upload-image"
+                    "upload-image-by-sku"
                   ]
                 },
-                "description": "Subida individual de imagen con auto-conversión a WebP y redimensión dual. Devuelve imageUrl, thumbnailUrl y productId para usarse en la creación de producto."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-11-05T03:13:47.000Z",
-              "uid": "52357356-2cd0034d-9459-4ff8-a8a1-0276079a7341"
-            },
-            {
-              "name": "Subir Imágenes Masivas en Paralelo (Semaphore 10)",
-              "id": "db52e0b6-9f07-4515-9bd9-092db8a06e05",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
+                "description": "Sube foto vinculada automáticamente por SKU (ej. 1234.jpg).",
                 "body": {
                   "mode": "formdata",
                   "formdata": [
                     {
-                      "key": "files",
+                      "key": "businessId",
+                      "value": "{{businessId}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sku",
+                      "value": "1234",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
                       "type": "file",
-                      "description": "Múltiples archivos binarios a subir en paralelo.",
-                      "value": null
+                      "src": ""
                     }
                   ]
-                },
+                }
+              }
+            },
+            {
+              "name": "Bulk Upload Images (Folder by SKU)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
                 "url": {
-                  "raw": "{{base_url}}/api/v1/products/upload-images-bulk",
+                  "raw": "{{baseUrl}}/api/v1/products/upload-images-bulk",
                   "host": [
-                    "{{base_url}}"
+                    "{{baseUrl}}"
                   ],
                   "path": [
                     "api",
@@ -906,525 +2292,46 @@
                     "upload-images-bulk"
                   ]
                 },
-                "description": "Subida concurrente de un lote de imágenes con control de memoria (semáforo de 10). Retorna reporte detallado con las URLs generadas por cada archivo."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-db52e0b6-9f07-4515-9bd9-092db8a06e05"
-            },
-            {
-              "name": "Subir y Asociar Imagen por SKU (Por ID en Ruta / 12354.webp)",
-              "id": "517cc795-a8ba-4367-b2e5-7de1e869a39f",
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
+                "description": "Carga masiva de fotos nombradas como SKU.jpg / SKU.png.",
                 "body": {
                   "mode": "formdata",
                   "formdata": [
                     {
-                      "key": "file",
+                      "key": "businessId",
+                      "value": "{{businessId}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "files",
                       "type": "file",
-                      "description": "Archivo de imagen a subir (JPG, PNG o WebP de hasta 10 MB). Genera variante HD 800x800 ({sku}.webp) y miniatura 200x200 ({sku}_thumb.webp), y actualiza la BD.",
-                      "value": null
+                      "src": ""
                     }
                   ]
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}/upload-image-by-sku",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "{{productId}}",
-                    "upload-image-by-sku"
-                  ]
-                },
-                "description": "Sube la imagen para el producto especificado en la ruta ({{productId}}), obteniendo su SKU interno (internal_sku) de base de datos para nombrarla {sku}.webp (ej: 12354.webp) y miniatura {sku}_thumb.webp. Sobrescribe la imagen si ya existía y actualiza atómicamente la propiedad imageUrl en PostgreSQL."
-              },
-              "response": [],
-              "createdAt": "2026-11-18T01:28:19.000Z",
-              "updatedAt": "2026-11-18T01:28:19.000Z",
-              "uid": "52357356-517cc795-a8ba-4367-b2e5-7de1e869a39f"
+                }
+              }
             },
             {
-              "name": "Subir Imagen por SKU (Form-Data / ProductId o SKU)",
-              "id": "beb9cecf-9083-41d4-803d-186ab9978849",
+              "name": "Bulk Import Validate",
               "request": {
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "key": "file",
-                      "type": "file",
-                      "description": "Archivo de imagen a subir (JPG, PNG o WebP de hasta 10 MB).",
-                      "value": null
-                    },
-                    {
-                      "key": "productId",
-                      "value": "{{productId}}",
-                      "type": "text",
-                      "description": "Identificador GUID del producto (opcional si se envía internalSku)"
-                    },
-                    {
-                      "key": "internalSku",
-                      "value": "12354",
-                      "type": "text",
-                      "description": "SKU del producto para nombrar la imagen como {sku}.webp (opcional si se envía productId)"
-                    }
-                  ]
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/upload-image-by-sku",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "upload-image-by-sku"
-                  ]
-                },
-                "description": "Sube la imagen buscando el producto por ProductId o InternalSku, nombrándola {sku}.webp (ej: 12354.webp) y {sku}_thumb.webp en Railway S3. Reemplaza la imagen existente y actualiza la URL pública en el producto."
-              },
-              "response": [],
-              "createdAt": "2026-11-18T01:28:19.000Z",
-              "updatedAt": "2026-11-18T01:28:19.000Z",
-              "uid": "52357356-beb9cecf-9083-41d4-803d-186ab9978849"
-            }
-          ],
-          "id": "126dd51c-3029-4a86-a333-f80b03d68e75",
-          "description": "Endpoints para la subida, procesamiento en memoria a WebP y almacenamiento bajo el árbol jerárquico canónico: {Country}/{TenantId}/{BusinessEntityId}/products/{ProductId}/",
-          "createdAt": "2026-10-20T03:08:03.000Z",
-          "updatedAt": "2026-10-20T03:08:03.000Z",
-          "uid": "52357356-126dd51c-3029-4a86-a333-f80b03d68e75"
-        },
-        {
-          "name": "4.2 Catálogo y Productos (CRUD)",
-          "item": [
-            {
-              "name": "Crear Producto Manual (con Imagen e Inventario Inicial)",
-              "id": "a12a77ca-3274-47cc-a82b-af7b202afc82",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
                   {
                     "key": "Content-Type",
                     "value": "application/json"
-                  },
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"categoryId\": 4,\n  \"name\": \"Suculenta Jade Premium\",\n  \"internalSku\": \"PL-002\",\n  \"currentSalePrice\": 120,\n  \"costPrice\": 65,\n  \"baseUnitOfMeasureId\": 1,\n  \"description\": \"Planta prueba1\",\n  \"brandName\": \"Lani Flora\",\n  \"isPromotable\": true,\n  \"isPublishedOnline\": true,\n  \"branchId\": \"{{branchId}}\",\n  \"initialQuantity\": 24,\n  \"batchNumber\": \"LOTE-2026-A\",\n  \"expirationDate\": \"2027-12-31\"\n}"
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products"
-                  ]
-                },
-                "description": "Crea un producto nuevo en el catálogo, asociando el imageUrl generado en Railway S3 e inicializando su inventario en la sucursal indicada."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-11-05T03:26:49.000Z",
-              "uid": "52357356-a12a77ca-3274-47cc-a82b-af7b202afc82"
-            },
-            {
-              "name": "Listar Todos los Productos (Empresa Autenticada con Filtros)",
-              "id": "12075fe4-39c2-4699-8ea3-0c484e5f7629",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
                   }
                 ],
                 "url": {
-                  "raw": "{{base_url}}/api/v1/products?search=&categoryId=&includeInactive=false",
+                  "raw": "{{baseUrl}}/api/v1/products/bulk-import/validate",
                   "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "",
-                      "description": "Búsqueda por nombre, SKU o código de barra"
-                    },
-                    {
-                      "key": "categoryId",
-                      "value": "",
-                      "description": "Filtro opcional por categoría"
-                    },
-                    {
-                      "key": "includeInactive",
-                      "value": "false",
-                      "description": "Incluir productos desactivados (soft delete)"
-                    }
-                  ]
-                },
-                "description": "Obtiene el catálogo de productos de la empresa autenticada. Retorna tanto imageUrl (HD 800x800) como thumbnailUrl (Miniatura 200x200 para POS)."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-12075fe4-39c2-4699-8ea3-0c484e5f7629"
-            },
-            {
-              "name": "Listar Productos por Business Entity ID",
-              "id": "ae290f3f-733d-4fdc-b01a-66c55b7ce895",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/business/{{businessEntityId}}?search=&categoryId=&includeInactive=false",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "business",
-                    "{{businessEntityId}}"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": ""
-                    },
-                    {
-                      "key": "categoryId",
-                      "value": ""
-                    },
-                    {
-                      "key": "includeInactive",
-                      "value": "false"
-                    }
-                  ]
-                },
-                "description": "Obtiene todos los productos registrados bajo una empresa específica."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-ae290f3f-733d-4fdc-b01a-66c55b7ce895"
-            },
-            {
-              "name": "Obtener Detalle de Producto por ID",
-              "id": "8790abaf-9fba-4a9b-97dd-286d399f37d8",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "{{productId}}"
-                  ]
-                },
-                "description": "Obtiene la ficha técnica completa del producto por su GUID."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-8790abaf-9fba-4a9b-97dd-286d399f37d8"
-            },
-            {
-              "name": "Obtener Detalle de Producto por ID Copy",
-              "id": "f3ac4fd0-ed21-4ba5-9ee9-2416a6915d8e",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "{{productId}}"
-                  ]
-                },
-                "description": "Obtiene la ficha técnica completa del producto por su GUID."
-              },
-              "response": [],
-              "createdAt": "2026-10-22T02:23:10.000Z",
-              "updatedAt": "2026-10-22T02:23:10.000Z",
-              "uid": "52357356-f3ac4fd0-ed21-4ba5-9ee9-2416a6915d8e"
-            },
-            {
-              "name": "Actualizar Precio de Producto",
-              "id": "13c55704-c095-421f-818b-54688c9027eb",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"id\": \"{{productId}}\",\n  \"newSalePrice\": 135.5,\n  \"modifiedBy\": \"83093ae6-490c-4ab6-a2d0-4b57eda9d02b\"\n}"
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "{{productId}}"
-                  ]
-                },
-                "description": "Actualiza el precio de venta de un producto existente."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-13c55704-c095-421f-818b-54688c9027eb"
-            },
-            {
-              "name": "Desactivar Producto (Soft Delete Canónico)",
-              "id": "e72b60ea-2e4c-41bf-aa8a-0224b339f266",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "{{productId}}"
-                  ]
-                },
-                "description": "Desactiva lógicamente un producto marcándolo como inactivo en la base de datos."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-e72b60ea-2e4c-41bf-aa8a-0224b339f266"
-            }
-          ],
-          "id": "96d3c822-1d0d-43b0-902b-e66409f2da2b",
-          "description": "Operaciones de consulta, creación, actualización y desactivación de productos en el catálogo multi-tenant.",
-          "createdAt": "2026-10-20T03:08:03.000Z",
-          "updatedAt": "2026-10-22T02:23:10.000Z",
-          "uid": "52357356-96d3c822-1d0d-43b0-902b-e66409f2da2b"
-        },
-        {
-          "name": "4.3 Carga e Importación Masiva (Bulk)",
-          "item": [
-            {
-              "name": "Crear Productos en Bloque (JSON Array)",
-              "id": "e91c5f96-7a4f-4262-96b9-fcbf6d9d8830",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"products\": [\n    {\n      \"categoryId\": 1,\n      \"name\": \"Rosal Rojo Intenso\",\n      \"internalSku\": \"PL-002\",\n      \"currentSalePrice\": 280,\n      \"costPrice\": 140,\n      \"baseUnitOfMeasureId\": 1,\n      \"imageUrl\": \"https://lani-media-prod-jmvk-yq6t.t3.storageapi.dev/NI/11111111-1111-1111-1111-111111111111/11111111-1111-1111-1111-111111111111/products/3fa85f64-5717-4562-b3fc-2c963f66afa6/rosal_800x800.webp\"\n    },\n    {\n      \"categoryId\": 2,\n      \"name\": \"Maceta Barro Grande\",\n      \"internalSku\": \"MC-001\",\n      \"currentSalePrice\": 350,\n      \"costPrice\": 180,\n      \"baseUnitOfMeasureId\": 1,\n      \"imageUrl\": \"https://lani-media-prod-jmvk-yq6t.t3.storageapi.dev/NI/11111111-1111-1111-1111-111111111111/11111111-1111-1111-1111-111111111111/products/3fa85f64-5717-4562-b3fc-2c963f66afa6/maceta_800x800.webp\"\n    }\n  ]\n}"
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/bulk",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "bulk"
-                  ]
-                },
-                "description": "Inserta múltiples productos en una única transacción atómica."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-e91c5f96-7a4f-4262-96b9-fcbf6d9d8830"
-            },
-            {
-              "name": "Crear Productos desde Archivo Base64 (CSV o JSON)",
-              "id": "ca735086-3f3f-4214-a704-1597855cbcd7",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"fileName\": \"catalogo_productos.csv\",\n  \"base64Data\": \"Tm9tYnJlLENvZGlnbyxQcmVjaW8sQ2F0ZWdvcmlhClN1Y3VsZW50YSxQTC0wMDEsMTIwLDE=\"\n}"
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/bulk-base64",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "products",
-                    "bulk-base64"
-                  ]
-                },
-                "description": "Procesa un archivo codificado en Base64 (CSV o JSON) e importa los productos al catálogo."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-ca735086-3f3f-4214-a704-1597855cbcd7"
-            },
-            {
-              "name": "Paso 1: Validación Previa Carga Masiva (Dry Run)",
-              "id": "67e05708-236c-488a-b187-c6091cc4bb4e",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"fileName\": \"importacion_marzo.csv\",\n  \"base64Data\": \"Tm9tYnJlLENvZGlnbyxQcmVjaW8sQ2F0ZWdvcmlhClN1Y3VsZW50YSxQTC0wMDEsMTIwLDE=\"\n}"
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/products/bulk-import/validate",
-                  "host": [
-                    "{{base_url}}"
+                    "{{baseUrl}}"
                   ],
                   "path": [
                     "api",
@@ -1434,40 +2341,40 @@
                     "validate"
                   ]
                 },
-                "description": "Analiza el archivo de importación y devuelve reporte detallado de filas válidas y advertencias/errores sin escribir en la base de datos."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-67e05708-236c-488a-b187-c6091cc4bb4e"
+                "description": "Valida lote de productos antes de confirmar importación.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
             },
             {
-              "name": "Paso 2: Confirmación e Inserción Transaccional con Inventario",
-              "id": "a91434db-220a-4773-99dd-5f464cd9397f",
-              "protocolProfileBehavior": {
-                "disableBodyPruning": true
-              },
+              "name": "Bulk Import Commit",
               "request": {
                 "method": "POST",
                 "header": [
                   {
-                    "key": "Content-Type",
-                    "value": "application/json"
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
                   },
                   {
-                    "key": "X-Country",
-                    "value": "{{country}}",
-                    "type": "text"
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
                   }
                 ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"products\": [\n    {\n      \"name\": \"Suculenta Jade\",\n      \"internalSku\": \"PL-001\",\n      \"categoryId\": 1,\n      \"currentSalePrice\": 120,\n      \"costPrice\": 60,\n      \"initialQuantity\": 50,\n      \"imageUrl\": \"https://lani-media-prod-jmvk-yq6t.t3.storageapi.dev/NI/11111111-1111-1111-1111-111111111111/11111111-1111-1111-1111-111111111111/products/3fa85f64-5717-4562-b3fc-2c963f66afa6/jade_800x800.webp\"\n    }\n  ]\n}"
-                },
                 "url": {
-                  "raw": "{{base_url}}/api/v1/products/bulk-import",
+                  "raw": "{{baseUrl}}/api/v1/products/bulk-import",
                   "host": [
-                    "{{base_url}}"
+                    "{{baseUrl}}"
                   ],
                   "path": [
                     "api",
@@ -1476,44 +2383,1722 @@
                     "bulk-import"
                   ]
                 },
-                "description": "Inserta los productos confirmados del proceso de importación y genera sus existencias iniciales en una única transacción."
-              },
-              "response": [],
-              "createdAt": "2026-10-20T03:08:03.000Z",
-              "updatedAt": "2026-10-20T03:08:03.000Z",
-              "uid": "52357356-a91434db-220a-4773-99dd-5f464cd9397f"
+                "description": "Importa masivamente los productos validados.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
             }
-          ],
-          "id": "288bf52b-a211-4e6b-802b-613d42d4e875",
-          "description": "Mecanismos para la inserción masiva en bloque directo o mediante flujo guiado de validación previa (Dry Run) y confirmación.",
-          "createdAt": "2026-10-20T03:08:03.000Z",
-          "updatedAt": "2026-10-20T03:08:03.000Z",
-          "uid": "52357356-288bf52b-a211-4e6b-802b-613d42d4e875"
+          ]
+        },
+        {
+          "name": "4.2 Product Categories",
+          "item": [
+            {
+              "name": "Get Categories by Business",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/product-categories/business/{{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "product-categories",
+                    "business",
+                    "{{businessId}}"
+                  ]
+                },
+                "description": "Lista categorías propias del comercio."
+              }
+            },
+            {
+              "name": "Create Category",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/product-categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "product-categories"
+                  ]
+                },
+                "description": "Crea una nueva categoría de producto.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"categoryTitle\": \"Plantas Ornamentales\",\n  \"description\": \"Palmas, helechos y flores\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Category",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/product-categories/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "product-categories",
+                    "1"
+                  ]
+                },
+                "description": "Edita una categoría existente.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"categoryTitle\": \"Plantas de Interior\",\n  \"description\": \"Actualizada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.3 Branch Products (Stock & Local Price)",
+          "item": [
+            {
+              "name": "Get Products by Branch",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/branch-products/branch/{{branchId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branch-products",
+                    "branch",
+                    "{{branchId}}"
+                  ]
+                },
+                "description": "Lista productos asignados a una sucursal con precio local y stock."
+              }
+            },
+            {
+              "name": "Get Branches by Product",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/branch-products/product/{{productId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branch-products",
+                    "product",
+                    "{{productId}}"
+                  ]
+                },
+                "description": "Lista en qué sucursales está disponible un producto."
+              }
+            },
+            {
+              "name": "Upsert Branch Product",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/branch-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "branch-products"
+                  ]
+                },
+                "description": "Asigna o actualiza precio local y stock mínimo/máximo por sucursal.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"localPrice\": 650,\n  \"minStock\": 5,\n  \"maxStock\": 50\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.4 Inventory Health & Stock Transfers",
+          "item": [
+            {
+              "name": "Get Inventory Health Mini-Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/health/{{businessId}}?lowMarginPct=20&expiringDays=30&stationaryDays=30",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "health",
+                    "{{businessId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "lowMarginPct",
+                      "value": "20"
+                    },
+                    {
+                      "key": "expiringDays",
+                      "value": "30"
+                    },
+                    {
+                      "key": "stationaryDays",
+                      "value": "30"
+                    }
+                  ]
+                },
+                "description": "KPIs de salud del inventario: capital por categoría (% y cantidad), rotación, estacionarios, stock bajo y vencimientos."
+              }
+            },
+            {
+              "name": "Get Branch Inventory",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "branch",
+                    "{{branchId}}"
+                  ]
+                },
+                "description": "Existencias físicas por sucursal."
+              }
+            },
+            {
+              "name": "Get Low Stock Alerts",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/low-stock",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "branch",
+                    "{{branchId}}",
+                    "low-stock"
+                  ]
+                },
+                "description": "Productos agotados o bajo mínimo en la sucursal."
+              }
+            },
+            {
+              "name": "Get Expiring Soon (Perishables)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/expiring-soon",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "branch",
+                    "{{branchId}}",
+                    "expiring-soon"
+                  ]
+                },
+                "description": "Productos perecederos próximos a vencer por lote."
+              }
+            },
+            {
+              "name": "Get Branch Valuation",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/valuation",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "branch",
+                    "{{branchId}}",
+                    "valuation"
+                  ]
+                },
+                "description": "Valoración del inventario en la sucursal."
+              }
+            },
+            {
+              "name": "Adjust Stock (Entry / Exit / Manual Count)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/adjust-stock",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "adjust-stock"
+                  ]
+                },
+                "description": "Ajuste de inventario por entrada, salida o conteo físico.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"branchId\": \"{{branchId}}\",\n  \"quantityChange\": 10,\n  \"unitCost\": 340,\n  \"batchNumber\": \"L26-09\",\n  \"expirationDate\": \"2027-06-30\",\n  \"reason\": \"Ingreso de compra\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Stock Transfers by Business",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/business/{{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "transfers",
+                    "business",
+                    "{{businessId}}"
+                  ]
+                },
+                "description": "Historial y estado de traslados entre sucursales."
+              }
+            },
+            {
+              "name": "Request Stock Transfer (Pending)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/request",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "transfers",
+                    "request"
+                  ]
+                },
+                "description": "Crea solicitud de traslado (estado inicial Pending).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceBranchId\": \"{{sourceBranchId}}\",\n  \"destinationBranchId\": \"{{destinationBranchId}}\",\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 5,\n  \"notes\": \"Reposición por alta demanda fin de semana\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Transition Transfer (approve | deliver | receive)",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/{{transferId}}/receive",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "inventory",
+                    "transfers",
+                    "{{transferId}}",
+                    "receive"
+                  ]
+                },
+                "description": "Avanza el estado del traslado. Al hacer receive mueve el stock atómicamente."
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.5 Suppliers & Red Lani Sponsors",
+          "item": [
+            {
+              "name": "Get Suppliers by Business",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers/business/{{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers",
+                    "business",
+                    "{{businessId}}"
+                  ]
+                },
+                "description": "Lista proveedores propios del comercio."
+              }
+            },
+            {
+              "name": "Get Red Lani & Sponsor Recommendations",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers/sponsors?sectorId=22",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers",
+                    "sponsors"
+                  ],
+                  "query": [
+                    {
+                      "key": "sectorId",
+                      "value": "22"
+                    }
+                  ]
+                },
+                "description": "Lista proveedores recomendados y sponsors de la Red Lani por sector."
+              }
+            },
+            {
+              "name": "Get Suppliers by Product",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers/product/{{productId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers",
+                    "product",
+                    "{{productId}}"
+                  ]
+                },
+                "description": "Lista proveedores vinculados a un producto específico."
+              }
+            },
+            {
+              "name": "Create Supplier",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers"
+                  ]
+                },
+                "description": "Registra un proveedor para el comercio.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"name\": \"AgroInsumos Nicaragua S.A.\",\n  \"phone\": \"+505 2255-8800\",\n  \"email\": \"ventas@agroinsumos.ni\",\n  \"taxId\": \"J0310000123456\",\n  \"categoryFocus\": \"Sustratos y Fertilizantes\",\n  \"deliveryDays\": 1,\n  \"isLaniSponsor\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Supplier",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers",
+                    "{{supplierId}}"
+                  ]
+                },
+                "description": "Actualiza datos del proveedor.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"AgroInsumos Nicaragua S.A.\",\n  \"phone\": \"+505 2255-8801\",\n  \"categoryFocus\": \"Sustratos y Abonos\",\n  \"deliveryDays\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Link Supplier to Product",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/suppliers/link-product",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "suppliers",
+                    "link-product"
+                  ]
+                },
+                "description": "Asocia un proveedor y su último costo a un producto.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"supplierId\": \"{{supplierId}}\",\n  \"lastCost\": 120.5,\n  \"supplierSku\": \"AGRO-500ML\",\n  \"isPreferred\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.6 Promotions & Discounts (POS Ready)",
+          "item": [
+            {
+              "name": "Get All Promotions by Business",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/promotions/business/{{businessId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "business",
+                    "{{businessId}}"
+                  ]
+                },
+                "description": "Lista todas las promociones (Active, Scheduled, Paused, Expired)."
+              }
+            },
+            {
+              "name": "Get Active Promotions for POS (Sales)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/promotions/active/{{businessId}}?branchId={{branchId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "active",
+                    "{{businessId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "branchId",
+                      "value": "{{branchId}}"
+                    }
+                  ]
+                },
+                "description": "Endpoint optimizado para el módulo de Ventas (POS): retorna solo promociones vigentes ahora mismo."
+              }
+            },
+            {
+              "name": "Create Promotion",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/promotions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions"
+                  ]
+                },
+                "description": "Crea una promoción. PromoType: 1=Percentage, 2=FixedAmount, 3=BuyXGetY, 4=Combo. ScopeType: 1=Product, 2=Category, 3=AllCatalog.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"branchOfficeId\": null,\n  \"title\": \"Liquidación Macetas Fin de Semana\",\n  \"description\": \"20% de descuento en macetas seleccionadas\",\n  \"promoType\": 1,\n  \"scopeType\": 1,\n  \"discountValue\": 20,\n  \"minQuantity\": 1,\n  \"startsAt\": \"2026-12-08T08:00:00Z\",\n  \"endsAt\": \"2026-12-22T23:59:59Z\",\n  \"priority\": 10,\n  \"productIds\": [\n    \"{{productId}}\"\n  ],\n  \"categoryIds\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Promotion",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/promotions/{{promotionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotionId}}"
+                  ]
+                },
+                "description": "Actualiza vigencia, valor o productos de una promoción.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Liquidación Macetas Extendida\",\n  \"promoType\": 1,\n  \"scopeType\": 1,\n  \"discountValue\": 25,\n  \"minQuantity\": 1,\n  \"startsAt\": \"2026-12-08T08:00:00Z\",\n  \"endsAt\": \"2026-12-30T23:59:59Z\",\n  \"priority\": 10,\n  \"productIds\": [\n    \"{{productId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Toggle Promotion Active/Paused",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{tenantId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/promotions/{{promotionId}}/toggle",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotionId}}",
+                    "toggle"
+                  ]
+                },
+                "description": "Pausa o reactiva una promoción sin eliminarla.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
         }
-      ],
-      "id": "a85f2216-32f3-4dc7-97a0-ccc7daf87519",
-      "description": "Suite completa de APIs para la gestión del catálogo de productos, optimización y almacenamiento de imágenes en Railway S3 (con variantes duales HD 800x800 y Thumb 200x200 para POS/Commerce) y carga masiva.",
-      "createdAt": "2026-10-20T03:08:03.000Z",
-      "updatedAt": "2026-10-20T03:08:03.000Z",
-      "uid": "52357356-a85f2216-32f3-4dc7-97a0-ccc7daf87519"
+      ]
     },
     {
-      "name": "New Request",
-      "id": "b50ad7b2-cab4-4138-a350-621bd7b8f6ab",
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
+      "name": "5. Onboarding Service (Lani.Services.Onboarding)",
+      "id": "c5a97e23-d438-4122-b344-ac844e5cefb4",
+      "item": [
+        {
+          "name": "Start Onboarding Session (NI/CR)",
+          "id": "b08eaa42-61a2-40e6-a6d9-ad5b7ee89115",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/onboarding/sessions/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "onboarding",
+                "sessions",
+                "start"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phoneNumber\":  \"+50588009911\",\r\n    \"countryId\":  7\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP",
+          "id": "1fb1d9fa-12d0-4292-af98-edfea9e06471",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/onboarding/sessions/verify-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "onboarding",
+                "sessions",
+                "verify-otp"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sessionId\":  \"{{onboardingSessionId}}\",\r\n    \"otpCode\":  \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Onboarding Status",
+          "id": "3f52c7b3-b1bd-4c22-805e-b051e0890384",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/onboarding/sessions/status/{{onboardingSessionId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "onboarding",
+                "sessions",
+                "status",
+                "{{onboardingSessionId}}"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": [],
-      "createdAt": "2026-11-18T01:22:15.000Z",
-      "updatedAt": "2026-11-18T01:22:15.000Z",
-      "uid": "52357356-b50ad7b2-cab4-4138-a350-621bd7b8f6ab"
+      ]
+    },
+    {
+      "name": "6. Commerce & Dashboard Service (Lani.Services.Commerce)",
+      "id": "5029f2c7-5267-45cf-b372-cda2b35d18c3",
+      "item": [
+        {
+          "name": "Dashboard",
+          "id": "bfcf96a6-5a1c-413c-9f29-4ba4f4b68ecb",
+          "item": [
+            {
+              "name": "Get Owner Dashboard Summary",
+              "id": "bdf057dd-1a2c-4524-bf9e-31a2754b4ba3",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/dashboard/owner?periodKey=hoy&businessEntityId={{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "dashboard",
+                    "owner"
+                  ],
+                  "query": [
+                    {
+                      "key": "periodKey",
+                      "value": "hoy"
+                    },
+                    {
+                      "key": "businessEntityId",
+                      "value": "{{businessEntityId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Branch Operational State",
+              "id": "ba92242e-7395-4832-a917-e0c99e889c29",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/dashboard/branch/{{branchOfficeId}}?periodKey=hoy",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "dashboard",
+                    "branch",
+                    "{{branchOfficeId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "periodKey",
+                      "value": "hoy"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Audit Blind Cash Session",
+              "id": "a3fcee50-88b7-4f5c-95cc-1031852ef59c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/dashboard/sessions/{{cashFlowSessionId}}/audit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "dashboard",
+                    "sessions",
+                    "{{cashFlowSessionId}}",
+                    "audit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"cashFlowSessionId\":  \"{{cashFlowSessionId}}\",\r\n    \"approved\":  true,\r\n    \"notes\":  \"Arqueo verificado\",\r\n    \"auditedByUserId\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Expenses (Gastos)",
+          "id": "158e223a-6da2-4eeb-b4cd-bd1e442b63d4",
+          "item": [
+            {
+              "name": "Create Expense",
+              "id": "a7119093-e978-43d0-9d18-63acbabcfe84",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/expenses",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "expenses"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchOfficeId\":  \"{{branchOfficeId}}\",\r\n    \"description\":  \"Pago de energia electrica\",\r\n    \"category\":  1,\r\n    \"expenseType\":  1,\r\n    \"paymentMethod\":  1,\r\n    \"currencyCode\":  1,\r\n    \"amount\":  1500,\r\n    \"exchangeRateUsed\":  1,\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Exchange Desk (Mesa de Cambio)",
+          "id": "e07aff34-e01b-418c-92a6-e3ef321c10d6",
+          "item": [
+            {
+              "name": "Upsert Business Exchange Rate",
+              "id": "11e799ac-089a-4dea-929d-c54f893a1705",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/exchange-desk/rates",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "exchange-desk",
+                    "rates"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"fromCurrency\":  3,\r\n    \"toCurrency\":  1,\r\n    \"buyRate\":  36.2,\r\n    \"sellRate\":  36.85,\r\n    \"effectiveDate\":  \"2026-12-06\",\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Currency Exchange Transaction",
+              "id": "c8e8f949-b964-475f-8413-162d8ee80a21",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/exchange-desk/transactions",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "exchange-desk",
+                    "transactions"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchOfficeId\":  \"{{branchOfficeId}}\",\r\n    \"operationType\":  1,\r\n    \"fromCurrency\":  3,\r\n    \"fromAmount\":  100,\r\n    \"toCurrency\":  1,\r\n    \"appliedRate\":  36.2,\r\n    \"officialReferenceRate\":  36.62,\r\n    \"customerName\":  \"Cliente Mostrador\",\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payments & Receivables",
+          "id": "c8537799-f575-4cc5-9a5c-660b23232814",
+          "item": [
+            {
+              "name": "Create Digital Payment Transaction",
+              "id": "5d920c98-d588-4899-882f-f8800b4e5750",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/payments",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "payments"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchOfficeId\":  \"{{branchOfficeId}}\",\r\n    \"gatewayConfigId\":  \"{{gatewayConfigId}}\",\r\n    \"currencyCode\":  1,\r\n    \"amount\":  500,\r\n    \"exchangeRateUsed\":  1,\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Pending Receivables",
+              "id": "09dce961-4865-4de9-b9bb-058748d271d9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/receivables/by-business/{{businessEntityId}}?onlyPending=true",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "receivables",
+                    "by-business",
+                    "{{businessEntityId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "onlyPending",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Account Receivable (CxC)",
+              "id": "4937f272-b9c8-4dfb-a1fd-1ee47890dec7",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/receivables",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "receivables"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"branchOfficeId\":  \"{{branchOfficeId}}\",\r\n    \"customerName\":  \"Juan Perez\",\r\n    \"customerPhone\":  \"+50588887777\",\r\n    \"currencyCode\":  1,\r\n    \"originalAmount\":  2500,\r\n    \"dueDate\":  \"2026-12-21T00:00:00Z\",\r\n    \"createdBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Operations (Shortcuts, Reminders, Approvals)",
+          "id": "03cb696d-3aa9-4c25-b3b3-ad120c1161b1",
+          "item": [
+            {
+              "name": "Get User Shortcuts",
+              "id": "ac72a07b-80e4-4334-80e4-c82f1d411dfb",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/operations/shortcuts?appUserId={{userId}}&businessEntityId={{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "operations",
+                    "shortcuts"
+                  ],
+                  "query": [
+                    {
+                      "key": "appUserId",
+                      "value": "{{userId}}"
+                    },
+                    {
+                      "key": "businessEntityId",
+                      "value": "{{businessEntityId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save User Shortcuts",
+              "id": "91a4a1c1-57e4-48e9-997b-5bfb9f7d2381",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/operations/shortcuts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "operations",
+                    "shortcuts"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"businessEntityId\":  \"{{businessEntityId}}\",\r\n    \"appUserId\":  \"{{userId}}\",\r\n    \"moduleKeys\":  [\r\n                       \"sucursales\",\r\n                       \"aprobaciones\",\r\n                       \"reportes\",\r\n                       \"equipo\"\r\n                   ],\r\n    \"executedBy\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Reminders",
+              "id": "ac4aec43-4ece-4d27-af05-6ab9069dbbc9",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/operations/reminders/{{businessEntityId}}?includeCompleted=false",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "operations",
+                    "reminders",
+                    "{{businessEntityId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "includeCompleted",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Pending Approvals",
+              "id": "f24669ef-350b-4983-90b0-a1c955f72a35",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/operations/approvals/pending/{{businessEntityId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "operations",
+                    "approvals",
+                    "pending",
+                    "{{businessEntityId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Resolve Approval",
+              "id": "7f11760a-a1a8-4721-ac8b-790543743e5b",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/operations/approvals/{{approvalId}}/resolve",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "operations",
+                    "approvals",
+                    "{{approvalId}}",
+                    "resolve"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"id\":  \"{{approvalId}}\",\r\n    \"approved\":  true,\r\n    \"notes\":  \"Aprobado por dueno\",\r\n    \"resolvedByUserId\":  \"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
     }
   ],
   "auth": {
@@ -1580,6 +4165,71 @@
     {
       "key": "firebase_id_token",
       "value": ""
+    },
+    {
+      "key": "branchOfficeId",
+      "value": "df3ca562-2d36-46aa-b4f9-fdadd37f3a7a",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "af404892-2c92-41a0-b717-3125c0304934",
+      "type": "string"
+    },
+    {
+      "key": "bankAccountId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fixedCostId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "gatewayConfigId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "approvalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cashFlowSessionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "onboardingSessionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sourceBranchId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "destinationBranchId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "transferId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "supplierId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "promotionId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
     }
   ]
 }
