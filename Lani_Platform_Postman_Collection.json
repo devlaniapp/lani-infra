@@ -5,7 +5,7 @@
     "description": "Colección completa de pruebas para la infraestructura de microservicios Lani a través del API Gateway en Railway.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "createdAt": "2026-10-20T03:08:02.000Z",
-    "updatedAt": "2026-11-18T01:28:19.000Z",
+    "updatedAt": "2026-12-10T00:35:15.258Z",
     "lastUpdatedBy": "52357356",
     "uid": "52357356-13434139-d188-4070-8a70-8d20dae9b03d"
   },
@@ -1977,24 +1977,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/business/{{businessId}}",
+                  "raw": "{{base_url}}/api/v1/products/business/{{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "products",
                     "business",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ]
                 },
                 "description": "Lista todos los productos y servicios activos del comercio."
@@ -2007,17 +2007,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2036,17 +2036,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/lookup/1234?businessId={{businessId}}",
+                  "raw": "{{base_url}}/api/v1/products/lookup/1234?businessId={{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2058,7 +2058,7 @@
                   "query": [
                     {
                       "key": "businessId",
-                      "value": "{{businessId}}"
+                      "value": "{{businessEntityId}}"
                     }
                   ]
                 },
@@ -2072,11 +2072,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2084,9 +2084,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products",
+                  "raw": "{{base_url}}/api/v1/products",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2097,7 +2097,7 @@
                 "description": "Crea un producto físico o servicio.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"categoryId\": 1,\n  \"name\": \"Palma Areca 1.5m\",\n  \"internalSku\": \"PLA-AG-0001\",\n  \"currentSalePrice\": 650,\n  \"costPrice\": 340,\n  \"baseUnitOfMeasureId\": 1,\n  \"gtin\": \"7441001000011\",\n  \"isService\": false,\n  \"isPerishable\": false,\n  \"isPromotable\": true,\n  \"isPublishedOnline\": true\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"categoryId\": 1,\n  \"name\": \"Palma Areca 1.5m\",\n  \"internalSku\": \"PLA-AG-0001\",\n  \"currentSalePrice\": 650,\n  \"costPrice\": 340,\n  \"baseUnitOfMeasureId\": 1,\n  \"gtin\": \"7441001000011\",\n  \"isService\": false,\n  \"isPerishable\": false,\n  \"isPromotable\": true,\n  \"isPublishedOnline\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2113,11 +2113,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2125,9 +2125,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2155,17 +2155,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2184,17 +2184,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/{{productId}}/image",
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}/image",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2224,17 +2224,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/upload-image-by-sku",
+                  "raw": "{{base_url}}/api/v1/products/upload-image-by-sku",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2249,7 +2249,7 @@
                   "formdata": [
                     {
                       "key": "businessId",
-                      "value": "{{businessId}}",
+                      "value": "{{businessEntityId}}",
                       "type": "text"
                     },
                     {
@@ -2273,17 +2273,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/upload-images-bulk",
+                  "raw": "{{base_url}}/api/v1/products/upload-images-bulk",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2298,7 +2298,7 @@
                   "formdata": [
                     {
                       "key": "businessId",
-                      "value": "{{businessId}}",
+                      "value": "{{businessEntityId}}",
                       "type": "text"
                     },
                     {
@@ -2317,11 +2317,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2329,9 +2329,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/bulk-import/validate",
+                  "raw": "{{base_url}}/api/v1/products/bulk-import/validate",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2344,7 +2344,7 @@
                 "description": "Valida lote de productos antes de confirmar importación.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2360,11 +2360,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2372,9 +2372,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/products/bulk-import",
+                  "raw": "{{base_url}}/api/v1/products/bulk-import",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2386,7 +2386,7 @@
                 "description": "Importa masivamente los productos validados.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"items\": [\n    {\n      \"internalSku\": \"1234\",\n      \"name\": \"Coca-Cola 600ml\",\n      \"currentSalePrice\": 35,\n      \"costPrice\": 22,\n      \"categoryName\": \"Bebidas\"\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2407,24 +2407,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/product-categories/business/{{businessId}}",
+                  "raw": "{{base_url}}/api/v1/product-categories/business/{{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "product-categories",
                     "business",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ]
                 },
                 "description": "Lista categorías propias del comercio."
@@ -2437,11 +2437,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2449,9 +2449,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/product-categories",
+                  "raw": "{{base_url}}/api/v1/product-categories",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2462,7 +2462,7 @@
                 "description": "Crea una nueva categoría de producto.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"categoryTitle\": \"Plantas Ornamentales\",\n  \"description\": \"Palmas, helechos y flores\"\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"categoryTitle\": \"Plantas Ornamentales\",\n  \"description\": \"Palmas, helechos y flores\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2478,11 +2478,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2490,9 +2490,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/product-categories/1",
+                  "raw": "{{base_url}}/api/v1/product-categories/1",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2525,17 +2525,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/branch-products/branch/{{branchId}}",
+                  "raw": "{{base_url}}/api/v1/branch-products/branch/{{branchId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2555,17 +2555,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/branch-products/product/{{productId}}",
+                  "raw": "{{base_url}}/api/v1/branch-products/product/{{productId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2585,11 +2585,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2597,9 +2597,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/branch-products",
+                  "raw": "{{base_url}}/api/v1/branch-products",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2631,24 +2631,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/health/{{businessId}}?lowMarginPct=20&expiringDays=30&stationaryDays=30",
+                  "raw": "{{base_url}}/api/v1/inventory/health/{{businessEntityId}}?lowMarginPct=20&expiringDays=30&stationaryDays=30",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "inventory",
                     "health",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ],
                   "query": [
                     {
@@ -2675,17 +2675,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}",
+                  "raw": "{{base_url}}/api/v1/inventory/branch/{{branchId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2705,17 +2705,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/low-stock",
+                  "raw": "{{base_url}}/api/v1/inventory/branch/{{branchId}}/low-stock",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2736,17 +2736,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/expiring-soon",
+                  "raw": "{{base_url}}/api/v1/inventory/branch/{{branchId}}/expiring-soon",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2767,17 +2767,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/branch/{{branchId}}/valuation",
+                  "raw": "{{base_url}}/api/v1/inventory/branch/{{branchId}}/valuation",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2798,11 +2798,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2810,9 +2810,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/adjust-stock",
+                  "raw": "{{base_url}}/api/v1/inventory/adjust-stock",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2840,17 +2840,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/business/{{businessId}}",
+                  "raw": "{{base_url}}/api/v1/inventory/transfers/business/{{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2858,7 +2858,7 @@
                     "inventory",
                     "transfers",
                     "business",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ]
                 },
                 "description": "Historial y estado de traslados entre sucursales."
@@ -2871,11 +2871,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -2883,9 +2883,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/request",
+                  "raw": "{{base_url}}/api/v1/inventory/transfers/request",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2914,17 +2914,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/inventory/transfers/{{transferId}}/receive",
+                  "raw": "{{base_url}}/api/v1/inventory/transfers/{{transferId}}/receive",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -2950,24 +2950,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers/business/{{businessId}}",
+                  "raw": "{{base_url}}/api/v1/suppliers/business/{{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "suppliers",
                     "business",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ]
                 },
                 "description": "Lista proveedores propios del comercio."
@@ -2980,17 +2980,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers/sponsors?sectorId=22",
+                  "raw": "{{base_url}}/api/v1/suppliers/sponsors?sectorId=22",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3015,17 +3015,17 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers/product/{{productId}}",
+                  "raw": "{{base_url}}/api/v1/suppliers/product/{{productId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3045,11 +3045,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3057,9 +3057,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers",
+                  "raw": "{{base_url}}/api/v1/suppliers",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3070,7 +3070,7 @@
                 "description": "Registra un proveedor para el comercio.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"name\": \"AgroInsumos Nicaragua S.A.\",\n  \"phone\": \"+505 2255-8800\",\n  \"email\": \"ventas@agroinsumos.ni\",\n  \"taxId\": \"J0310000123456\",\n  \"categoryFocus\": \"Sustratos y Fertilizantes\",\n  \"deliveryDays\": 1,\n  \"isLaniSponsor\": false\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"name\": \"AgroInsumos Nicaragua S.A.\",\n  \"phone\": \"+505 2255-8800\",\n  \"email\": \"ventas@agroinsumos.ni\",\n  \"taxId\": \"J0310000123456\",\n  \"categoryFocus\": \"Sustratos y Fertilizantes\",\n  \"deliveryDays\": 1,\n  \"isLaniSponsor\": false\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3086,11 +3086,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3098,9 +3098,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers/{{supplierId}}",
+                  "raw": "{{base_url}}/api/v1/suppliers/{{supplierId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3128,11 +3128,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3140,9 +3140,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/suppliers/link-product",
+                  "raw": "{{base_url}}/api/v1/suppliers/link-product",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3175,24 +3175,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/promotions/business/{{businessId}}",
+                  "raw": "{{base_url}}/api/v1/promotions/business/{{businessEntityId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "promotions",
                     "business",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ]
                 },
                 "description": "Lista todas las promociones (Active, Scheduled, Paused, Expired)."
@@ -3205,24 +3205,24 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/promotions/active/{{businessId}}?branchId={{branchId}}",
+                  "raw": "{{base_url}}/api/v1/promotions/active/{{businessEntityId}}?branchId={{branchId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
                     "v1",
                     "promotions",
                     "active",
-                    "{{businessId}}"
+                    "{{businessEntityId}}"
                   ],
                   "query": [
                     {
@@ -3241,11 +3241,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3253,9 +3253,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/promotions",
+                  "raw": "{{base_url}}/api/v1/promotions",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3266,7 +3266,7 @@
                 "description": "Crea una promoción. PromoType: 1=Percentage, 2=FixedAmount, 3=BuyXGetY, 4=Combo. ScopeType: 1=Product, 2=Category, 3=AllCatalog.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"businessEntityId\": \"{{businessId}}\",\n  \"branchOfficeId\": null,\n  \"title\": \"Liquidación Macetas Fin de Semana\",\n  \"description\": \"20% de descuento en macetas seleccionadas\",\n  \"promoType\": 1,\n  \"scopeType\": 1,\n  \"discountValue\": 20,\n  \"minQuantity\": 1,\n  \"startsAt\": \"2026-12-08T08:00:00Z\",\n  \"endsAt\": \"2026-12-22T23:59:59Z\",\n  \"priority\": 10,\n  \"productIds\": [\n    \"{{productId}}\"\n  ],\n  \"categoryIds\": []\n}",
+                  "raw": "{\n  \"businessEntityId\": \"{{businessEntityId}}\",\n  \"branchOfficeId\": null,\n  \"title\": \"Liquidación Macetas Fin de Semana\",\n  \"description\": \"20% de descuento en macetas seleccionadas\",\n  \"promoType\": 1,\n  \"scopeType\": 1,\n  \"discountValue\": 20,\n  \"minQuantity\": 1,\n  \"startsAt\": \"2026-12-08T08:00:00Z\",\n  \"endsAt\": \"2026-12-22T23:59:59Z\",\n  \"priority\": 10,\n  \"productIds\": [\n    \"{{productId}}\"\n  ],\n  \"categoryIds\": []\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3282,11 +3282,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3294,9 +3294,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/promotions/{{promotionId}}",
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotionId}}",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -3324,11 +3324,11 @@
                 "header": [
                   {
                     "key": "Authorization",
-                    "value": "Bearer {{accessToken}}"
+                    "value": "Bearer {{jwt_token}}"
                   },
                   {
                     "key": "X-Tenant-Id",
-                    "value": "{{tenantId}}"
+                    "value": "{{businessEntityId}}"
                   },
                   {
                     "key": "Content-Type",
@@ -3336,9 +3336,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{baseUrl}}/api/v1/promotions/{{promotionId}}/toggle",
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotionId}}/toggle",
                   "host": [
-                    "{{baseUrl}}"
+                    "{{base_url}}"
                   ],
                   "path": [
                     "api",
@@ -4208,12 +4208,12 @@
     },
     {
       "key": "sourceBranchId",
-      "value": "00000000-0000-0000-0000-000000000000",
+      "value": "b1b2b3b4-5555-6666-7777-888899990000",
       "type": "string"
     },
     {
       "key": "destinationBranchId",
-      "value": "00000000-0000-0000-0000-000000000000",
+      "value": "df3ca562-2d36-46aa-b4f9-fdadd37f3a7a",
       "type": "string"
     },
     {
