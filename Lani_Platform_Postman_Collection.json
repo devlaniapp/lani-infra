@@ -2622,6 +2622,38 @@
           ]
         },
         {
+          "name": "Eliminar Categoría (solo sin productos)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Country",
+                "value": "{{country}}",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/product-categories/{{categoryId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product-categories",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "Elimina una categoría de producto únicamente si no tiene productos activos asociados (400 si tiene productos, 204 si se elimina)."
+          },
+          "response": []
+        },
+        {
           "name": "4.4 Inventory Health & Stock Transfers",
           "item": [
             {
