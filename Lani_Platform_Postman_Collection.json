@@ -2001,6 +2001,80 @@
               }
             },
             {
+              "name": "Get Product Inventory Snapshot & Audit History",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{jwt_token}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{businessEntityId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}/inventory?branchId={{branchId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "{{productId}}",
+                    "inventory"
+                  ],
+                  "query": [
+                    {
+                      "key": "branchId",
+                      "value": "{{branchId}}"
+                    }
+                  ]
+                },
+                "description": "Obtiene existencias actuales, mínimo configurado (minStock), lote, fechas y últimos 10 ajustes de auditoría."
+              }
+            },
+            {
+              "name": "Adjust Product Inventory (Owner/Warehouse)",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{jwt_token}}"
+                  },
+                  {
+                    "key": "X-Tenant-Id",
+                    "value": "{{businessEntityId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"branchId\": \"{{branchId}}\",\n  \"newQuantity\": 25,\n  \"reason\": \"PhysicalCount\",\n  \"notes\": \"Conteo físico semanal\",\n  \"minStock\": 5,\n  \"updateTraceability\": true,\n  \"batchNumber\": \"L-0425\",\n  \"manufactureDate\": \"2026-12-01\",\n  \"expirationDate\": \"2027-06-01\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/products/{{productId}}/inventory",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "{{productId}}",
+                    "inventory"
+                  ]
+                },
+                "description": "Ajusta existencias dejando pista de auditoría inmutable en inventory_adjustments (PhysicalCount, Damage, Correction, Gift, Restock), actualiza minStock y trazabilidad."
+              }
+            },
+            {
               "name": "Get Product by Id",
               "request": {
                 "method": "GET",
