@@ -73,7 +73,8 @@ builder.Services
                       path.Contains("/onboarding/", StringComparison.OrdinalIgnoreCase) ||
                       path.Contains("/catalog/", StringComparison.OrdinalIgnoreCase) ||
                       path.Contains("/exchange-rates/", StringComparison.OrdinalIgnoreCase) ||
-                      path.Contains("/businesses/by-acronym/", StringComparison.OrdinalIgnoreCase)));
+                      path.Contains("/businesses/by-acronym/", StringComparison.OrdinalIgnoreCase) ||
+                      path.Contains("/businesses/onboarding-capabilities", StringComparison.OrdinalIgnoreCase)));
 
                 if (isAnonymousEndpoint || isPublicDownstreamAuthPath)
                 {
