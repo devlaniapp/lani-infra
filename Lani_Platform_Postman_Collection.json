@@ -1637,7 +1637,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identifier\": \"usuario@correo.com\",\n  \"passwordOrPin\": \"123456\",\n  \"countryIsoCode\": \"{{country}}\",\n  \"businessEntityId\": null,\n  \"clientChannel\": \"mobile\"\n}"
+              "raw": "{\n  \"identifier\": \"usuario@correo.com\",\n  \"passwordOrPin\": \"123456\",\n  \"countryIsoCode\": \"{{country}}\",\n  \"businessEntityId\": null,\n  \"clientChannel\": \"mobile\",\n  \"deviceIdentifier\": \"dev-postman-001\",\n  \"deviceName\": \"Postman QA\",\n  \"deviceModel\": \"Desktop\",\n  \"osVersion\": \"Windows\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/v1/auth/login-credentials",
