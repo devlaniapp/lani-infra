@@ -4963,6 +4963,190 @@
           }
         }
       ]
+    },
+    {
+      "name": "POS & Caja — Reservas #43, Anulación y Pausa (v1.0.44)",
+      "item": [
+        {
+          "name": "POST Crear Pedido #43 con Reserva de Stock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operations/qr-tickets/v2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "operations",
+                "qr-tickets",
+                "v2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessEntityId\": \"{{business_entity_id}}\",\n  \"branchOfficeId\": \"{{branch_office_id}}\",\n  \"customerLabel\": \"Cliente en Piso\",\n  \"itemsSummary\": \"2x Palma Areca\",\n  \"estimatedAmount\": 748,\n  \"currencyCode\": 1,\n  \"channel\": \"Floor\",\n  \"itemsJson\": \"[{\\\"productId\\\":\\\"{{product_id}}\\\",\\\"quantity\\\":2}]\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Anular Pedido #43 en Caja (Retorna Stock)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operations/qr-tickets/{{qr_ticket_id}}/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "operations",
+                "qr-tickets",
+                "{{qr_ticket_id}}",
+                "cancel"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Cliente desistió en Caja\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Pausar Caja (Libera #43 a otras cajas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cash-registers/{{cash_session_id}}/pause",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cash-registers",
+                "{{cash_session_id}}",
+                "pause"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Almuerzo del cajero\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Reanudar Caja Pausada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cash-registers/{{cash_session_id}}/resume",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cash-registers",
+                "{{cash_session_id}}",
+                "resume"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Alertas de Cajas en Pausa (15/30/60m para botón IA)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/cash-registers/branch/{{branch_office_id}}/pause-alerts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cash-registers",
+                "branch",
+                "{{branch_office_id}}",
+                "pause-alerts"
+              ]
+            }
+          }
+        }
+      ]
     }
   ],
   "auth": {
