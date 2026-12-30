@@ -4269,6 +4269,700 @@
           ]
         }
       ]
+    },
+    {
+      "name": "BRE — Motor de Reglas (LaniRules v1.0.43)",
+      "item": [
+        {
+          "name": "GET Dominios BRE (SuperAdmin/Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/domains",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "domains"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Plantillas por País (SuperAdmin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/templates?countryCode=NI",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "templates"
+              ],
+              "query": [
+                {
+                  "key": "countryCode",
+                  "value": "NI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Crear Plantilla País (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/templates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "templates"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"NI-EMB-BASE\",\n  \"domainCode\": \"PACKAGING\",\n  \"countryCode\": \"NI\",\n  \"name\": \"Embalaje estándar\",\n  \"humanDescription\": \"Cobra C$ 30 de empaque en pedidos con 3 o más bultos.\",\n  \"conditionAstJson\": \"[{\\\"field\\\":\\\"package_count\\\",\\\"operator\\\":\\\">=\\\",\\\"value\\\":\\\"3\\\"}]\",\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PACKAGING_FEE\\\",\\\"numericValue\\\":30,\\\"unit\\\":\\\"C$\\\"}\",\n  \"isMandatory\": false,\n  \"priority\": 50,\n  \"editableOptionsJson\": \"[20,30,45]\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Actualizar Plantilla País (SuperAdmin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/templates/{{rule_template_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "templates",
+                "{{rule_template_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"NI-EMB-BASE\",\n  \"domainCode\": \"PACKAGING\",\n  \"countryCode\": \"NI\",\n  \"name\": \"Embalaje estándar\",\n  \"humanDescription\": \"Cobra C$ 35 de empaque en pedidos con 3 o más bultos.\",\n  \"conditionAstJson\": \"[{\\\"field\\\":\\\"package_count\\\",\\\"operator\\\":\\\">=\\\",\\\"value\\\":\\\"3\\\"}]\",\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PACKAGING_FEE\\\",\\\"numericValue\\\":35,\\\"unit\\\":\\\"C$\\\"}\",\n  \"isMandatory\": false,\n  \"isActive\": true,\n  \"priority\": 50,\n  \"editableOptionsJson\": \"[20,35,50]\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET Reglas VIP/Overrides por Comercio (SuperAdmin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/definitions?businessEntityId={{business_entity_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "definitions"
+              ],
+              "query": [
+                {
+                  "key": "businessEntityId",
+                  "value": "{{business_entity_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Crear Regla VIP 1 Comercio (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/definitions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "definitions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessEntityId\": \"{{business_entity_id}}\",\n  \"code\": \"VIP-VIV-PACK\",\n  \"domainCode\": \"PACKAGING\",\n  \"countryCode\": \"NI\",\n  \"scope\": \"BUSINESS_VIP\",\n  \"name\": \"Empaque protector macetas\",\n  \"humanDescription\": \"Suma C$ 35 desde 3 macetas.\",\n  \"conditionAstJson\": \"[{\\\"field\\\":\\\"package_count\\\",\\\"operator\\\":\\\">=\\\",\\\"value\\\":\\\"3\\\"}]\",\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PACKAGING_FEE\\\",\\\"numericValue\\\":35,\\\"unit\\\":\\\"C$\\\"}\",\n  \"isMandatory\": false,\n  \"priority\": 40,\n  \"editableOptionsJson\": \"[25,35,50]\",\n  \"changeReason\": \"Regla VIP solicitada por comercio\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Actualizar Regla VIP (SuperAdmin, xmin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/definitions/{{rule_definition_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "definitions",
+                "{{rule_definition_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessEntityId\": \"{{business_entity_id}}\",\n  \"code\": \"VIP-VIV-PACK\",\n  \"domainCode\": \"PACKAGING\",\n  \"countryCode\": \"NI\",\n  \"scope\": \"BUSINESS_VIP\",\n  \"name\": \"Empaque protector macetas\",\n  \"humanDescription\": \"Suma C$ 40 desde 3 macetas.\",\n  \"conditionAstJson\": \"[{\\\"field\\\":\\\"package_count\\\",\\\"operator\\\":\\\">=\\\",\\\"value\\\":\\\"3\\\"}]\",\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PACKAGING_FEE\\\",\\\"numericValue\\\":40,\\\"unit\\\":\\\"C$\\\"}\",\n  \"isMandatory\": false,\n  \"isActive\": true,\n  \"priority\": 40,\n  \"changeReason\": \"Ajuste tarifa empaque\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET Historial Inmutable de Versiones (SuperAdmin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/definitions/{{rule_definition_id}}/versions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "definitions",
+                "{{rule_definition_id}}",
+                "versions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Test Bench Dry-Run (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/dry-run",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "dry-run"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domainCode\": \"BILLING\",\n  \"countryCode\": \"NI\",\n  \"businessEntityId\": \"{{business_entity_id}}\",\n  \"facts\": {\n    \"subtotal\": 1200,\n    \"tax_regime\": \"GENERAL\",\n    \"payment_method\": \"CASH\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Invalidar Caché Global pg_notify (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/invalidate-cache",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "invalidate-cache"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payload\": \"all\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET Execution Logs (SuperAdmin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/execution-logs?limit=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "execution-logs"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Borradores IA Pendientes (SuperAdmin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/ai-drafts?status=PENDING",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "ai-drafts"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Crear Borrador IA Solo Lectura (SuperAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/ai-drafts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "ai-drafts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessEntityId\": \"{{business_entity_id}}\",\n  \"domainCode\": \"BILLING\",\n  \"countryCode\": \"NI\",\n  \"proposedName\": \"Sugerencia IA propina 12%\",\n  \"proposedHumanDescription\": \"Propina sugerida 12% en pedidos grandes.\",\n  \"reasoningSummary\": \"Detectado patrón en 20 ventas > C$ 1,000.\",\n  \"conditionAstJson\": \"[{\\\"field\\\":\\\"subtotal\\\",\\\"operator\\\":\\\">=\\\",\\\"value\\\":\\\"1000\\\"}]\",\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PERCENT_TIP\\\",\\\"numericValue\\\":12,\\\"unit\\\":\\\"%\\\"}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Aprobar Borrador IA (SuperAdmin Humano)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/ai-drafts/{{ai_draft_id}}/approve",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "ai-drafts",
+                "{{ai_draft_id}}",
+                "approve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ruleCode\": \"VIP-IA-12\",\n  \"notes\": \"Aprobado tras revisión humana\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Rechazar Borrador IA (SuperAdmin Humano)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/ai-drafts/{{ai_draft_id}}/reject",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "ai-drafts",
+                "{{ai_draft_id}}",
+                "reject"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"No aplica a este giro\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET Mis Reglas en Lenguaje Humano (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/my-business",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "my-business"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH Activar/Ajustar Regla Opcional (Owner)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rules/my-business/NI-PROPINA",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rules",
+                "my-business",
+                "NI-PROPINA"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true,\n  \"actionAstJson\": \"{\\\"type\\\":\\\"ADD_PERCENT_TIP\\\",\\\"numericValue\\\":15,\\\"unit\\\":\\\"%\\\"}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Evaluar Reglas en Commerce (BILLING/RETURNS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/commerce/evaluate-rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "commerce",
+                "evaluate-rules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domainCode\": \"BILLING\",\n  \"dryRun\": true,\n  \"facts\": {\n    \"subtotal\": 1200,\n    \"tax_regime\": \"GENERAL\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Evaluar Reglas en Products (PACKAGING/SUPPLIERS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Country-Code",
+                "value": "{{country_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/evaluate-rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "evaluate-rules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domainCode\": \"PACKAGING\",\n  \"dryRun\": true,\n  \"facts\": {\n    \"package_count\": 4,\n    \"order_total\": 1600\n  }\n}"
+            }
+          }
+        }
+      ]
     }
   ],
   "auth": {
